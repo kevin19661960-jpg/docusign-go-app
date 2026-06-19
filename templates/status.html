@@ -1,0 +1,52 @@
+{{define "content"}}
+<div class="page-header">
+  <h2>Envelope Status</h2>
+  <a href="/envelopes" class="btn btn-outline">← Back to Envelopes</a>
+</div>
+
+{{if .Envelope}}
+<div class="card status-card">
+  <div class="status-header">
+    <span class="status-badge badge-{{.Envelope.Status}}">{{.Envelope.Status}}</span>
+    <h3>{{.Envelope.EmailSubject}}</h3>
+  </div>
+
+  <dl class="detail-list">
+    <div class="detail-row">
+      <dt>Envelope ID</dt>
+      <dd><code>{{.Envelope.EnvelopeID}}</code></dd>
+    </div>
+    <div class="detail-row">
+      <dt>Created</dt>
+      <dd>{{.Envelope.CreatedDateTime}}</dd>
+    </div>
+    {{if .Envelope.SentDateTime}}
+    <div class="detail-row">
+      <dt>Sent</dt>
+      <dd>{{.Envelope.SentDateTime}}</dd>
+    </div>
+    {{end}}
+    {{if .Envelope.CompletedDateTime}}
+    <div class="detail-row">
+      <dt>Completed</dt>
+      <dd>{{.Envelope.CompletedDateTime}}</dd>
+    </div>
+    {{end}}
+  </dl>
+
+  {{if eq .Envelope.Status "sent"}}
+  <div class="notice notice-info">
+    Waiting for the recipient to sign. This page does not auto-refresh — come back later or reload to check for updates.
+  </div>
+  {{else if eq .Envelope.Status "completed"}}
+  <div class="notice notice-success">
+    All parties have signed. The document is complete.
+  </div>
+  {{else if eq .Envelope.Status "declined"}}
+  <div class="notice notice-error">
+    The recipient declined to sign this document.
+  </div>
+  {{end}}
+</div>
+{{end}}
+{{end}}

@@ -1,0 +1,35 @@
+{{define "layout"}}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocuSign App</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a class="brand" href="/">DocuSign App</a>
+      <div class="nav-links">
+        {{if .UserName}}
+          <span class="username">{{.UserName}}</span>
+          <a href="/envelopes">Envelopes</a>
+          <a href="/envelopes/send">Send</a>
+          <a href="/auth/logout" class="btn btn-outline">Logout</a>
+        {{else}}
+          <a href="/auth/login" class="btn btn-primary">Login with DocuSign</a>
+        {{end}}
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    {{template "content" .}}
+  </main>
+
+  <footer>
+    <p>DocuSign Demo App &mdash; Sandbox Environment</p>
+  </footer>
+</body>
+</html>
+{{end}}

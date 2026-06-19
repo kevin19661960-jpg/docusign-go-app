@@ -1,0 +1,64 @@
+{{define "content"}}
+<div class="page-header">
+  <h2>Send Document for Signature</h2>
+  <a href="/envelopes" class="btn btn-outline">← Back</a>
+</div>
+
+<div class="card">
+  <form action="/envelopes/send" method="POST" enctype="multipart/form-data" class="form">
+    <div class="form-section">
+      <h3>Recipient</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="recipient_name">Full Name</label>
+          <input type="text" id="recipient_name" name="recipient_name" required placeholder="Jane Smith" />
+        </div>
+        <div class="form-group">
+          <label for="recipient_email">Email Address</label>
+          <input type="email" id="recipient_email" name="recipient_email" required placeholder="jane@example.com" />
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Email</h3>
+      <div class="form-group">
+        <label for="email_subject">Subject</label>
+        <input type="text" id="email_subject" name="email_subject" required placeholder="Please sign this document" />
+      </div>
+      <div class="form-group">
+        <label for="email_body">Message (optional)</label>
+        <textarea id="email_body" name="email_body" rows="3" placeholder="Please review and sign the attached document."></textarea>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Document</h3>
+      <div class="form-group">
+        <label for="document">Upload PDF</label>
+        <div class="file-drop" id="fileDrop">
+          <input type="file" id="document" name="document" accept=".pdf,.docx,.doc" />
+          <div class="file-drop-label">
+            <span class="icon">📎</span>
+            <span>Click to upload or drag & drop</span>
+            <small>PDF, DOC, DOCX &mdash; leave empty to use a sample document</small>
+          </div>
+        </div>
+        <p id="fileName" class="file-name"></p>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">Send for Signature</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  const input = document.getElementById('document');
+  const label = document.getElementById('fileName');
+  input.addEventListener('change', () => {
+    label.textContent = input.files[0] ? '📄 ' + input.files[0].name : '';
+  });
+</script>
+{{end}}

@@ -1,0 +1,36 @@
+{{define "content"}}
+<div class="page-header">
+  <h2>Your Envelopes</h2>
+  <a href="/envelopes/send" class="btn btn-primary">+ Send New</a>
+</div>
+
+{{if .Envelopes}}
+<div class="table-wrapper">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Subject</th>
+        <th>Status</th>
+        <th>Created</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .Envelopes}}
+      <tr>
+        <td>{{.EmailSubject}}</td>
+        <td><span class="badge badge-{{.Status}}">{{.Status}}</span></td>
+        <td>{{.CreatedDateTime}}</td>
+        <td><a href="/envelopes/status?id={{.EnvelopeID}}" class="btn btn-sm">View</a></td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+{{else}}
+<div class="empty-state">
+  <span class="icon">📭</span>
+  <p>No envelopes yet. <a href="/envelopes/send">Send your first document.</a></p>
+</div>
+{{end}}
+{{end}}
